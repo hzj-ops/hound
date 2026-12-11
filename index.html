@@ -798,6 +798,25 @@ body.seen #grain{opacity:.1 !important}
   0%{transform:translate(0,0)}25%{transform:translate(-6px,3px)}50%{transform:translate(4px,-5px)}75%{transform:translate(-3px,-3px)}100%{transform:translate(0,0)}
 }
 body.seen #grain2{opacity:.12 !important}
+
+/* ============ 花屏升级 ============ */
+body.glitching #main{animation:blockShake .11s steps(3) infinite;filter:contrast(1.35) saturate(1.5)}
+@keyframes blockShake{
+  0%{transform:translate(0,0)}
+  20%{transform:translate(-16px,7px) skewX(2.4deg)}
+  40%{transform:translate(13px,-9px) skewX(-2deg)}
+  60%{transform:translate(-9px,-5px)}
+  80%{transform:translate(11px,8px) skewX(1.6deg)}
+  100%{transform:translate(0,0)}
+}
+#glitchfx{
+  position:fixed;inset:0;z-index:75;pointer-events:none;opacity:0;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.14) 0 2px, transparent 2px 5px);
+  mix-blend-mode:overlay;
+}
+body.glitching #glitchfx{opacity:1;animation:scanMove .09s steps(2) infinite}
+@keyframes scanMove{0%{transform:translateY(0)}100%{transform:translateY(10px)}}
+#whiteflash{position:fixed;inset:0;z-index:82;background:#fff;opacity:0;pointer-events:none;transition:opacity .06s linear}
 </style>
 </head>
 <body>
@@ -1323,6 +1342,8 @@ body.seen #grain2{opacity:.12 !important}
   <video playsinline muted preload="auto"></video>
 </div>
 <div id="grain"></div>
+<div id="glitchfx"></div>
+<div id="whiteflash"></div>
 <div id="dark"></div>
 <div id="eyes"><div class="veil"></div></div>
 
@@ -2292,7 +2313,7 @@ body.seen #grain2{opacity:.12 !important}
       d.innerHTML = '<i></i><i></i><i></i>';
       body.appendChild(d);
       scrollChat();
-      setTimeout(function(){ d.remove(); cb(); }, 900 + Math.random() * 500);
+      setTimeout(function(){ d.remove(); cb(); }, 2000 + Math.random() * 2000);
     }
 
     function me(text){
@@ -2374,13 +2395,23 @@ body.seen #grain2{opacity:.12 !important}
     /* 花屏 → 篡改 → 感谢 */
     function glitch(bubble){
       chat.classList.add('glitching');
+      document.body.classList.add('glitching');
+      var wf = document.getElementById('whiteflash');
+      function flash(v, d){
+        wf.style.opacity = v;
+        setTimeout(function(){ wf.style.opacity = '0'; }, d);
+      }
+      flash('0.9', 70);
+      setTimeout(function(){ flash('0.55', 50); }, 260);
+      setTimeout(function(){ flash('1', 90); }, 620);
       setTimeout(function(){
         bubble.textContent = '是';
         bubble.classList.add('swapped');
         chat.classList.remove('glitching');
+        document.body.classList.remove('glitching');
         answered.will = true;
         thanks();
-      }, 1500);
+      }, 1800);
     }
 
     function thanks(){
@@ -2400,10 +2431,7 @@ body.seen #grain2{opacity:.12 !important}
     them('您好，这里是 HOUND 原料部。');
     typing(function(){
       them('接下来两个问题，请如实回答。回答会被记录，无法修改。');
-      typing(function(){
-        them('您已经在这里 ' + elapsedText() + ' 了。');
-        askKnow();
-      });
+      askKnow();
     });
   })();
 
