@@ -816,7 +816,37 @@ body.glitching #main{animation:blockShake .11s steps(3) infinite;filter:contrast
 }
 body.glitching #glitchfx{opacity:1;animation:scanMove .09s steps(2) infinite}
 @keyframes scanMove{0%{transform:translateY(0)}100%{transform:translateY(10px)}}
-#whiteflash{position:fixed;inset:0;z-index:82;background:#fff;opacity:0;pointer-events:none;transition:opacity .06s linear}
+
+/* ============ 赛博朋克式撕裂 ============ */
+body.glitching #main{animation:cpShift .1s steps(2) infinite}
+@keyframes cpShift{
+  0%{transform:translate(0,0)}
+  20%{transform:translate(-10px,3px) skewX(1.5deg)}
+  40%{transform:translate(8px,-4px)}
+  60%{transform:translate(-6px,-2px) skewX(-1.2deg)}
+  80%{transform:translate(5px,4px)}
+  100%{transform:translate(0,0)}
+}
+#slices{position:fixed;inset:0;z-index:76;pointer-events:none;display:none}
+body.glitching #slices{display:block}
+.slice{
+  position:absolute;left:-4%;width:108%;display:block;pointer-events:none;
+  backdrop-filter:contrast(1.6) saturate(2.4) hue-rotate(-20deg);
+  -webkit-backdrop-filter:contrast(1.6) saturate(2.4) hue-rotate(-20deg);
+  background:linear-gradient(90deg, rgba(255,0,90,.16), rgba(0,210,255,.14)); mix-blend-mode:screen;opacity:.85;
+}
+.slice:nth-child(1){top:4%;height:9%;animation:sliceJump .11s steps(2) infinite}
+.slice:nth-child(2){top:23%;height:15%;animation:sliceJump2 .09s steps(2) infinite}
+.slice:nth-child(3){top:47%;height:7%;animation:sliceJump .13s steps(2) infinite reverse}
+.slice:nth-child(4){top:66%;height:18%;animation:sliceJump2 .1s steps(2) infinite reverse}
+.slice:nth-child(5){top:88%;height:8%;animation:sliceJump .12s steps(2) infinite}
+@keyframes sliceJump{0%{transform:translateX(-26px)}50%{transform:translateX(18px)}100%{transform:translateX(-8px)}}
+@keyframes sliceJump2{0%{transform:translateX(20px)}50%{transform:translateX(-24px)}100%{transform:translateX(10px)}}
+body.glitching::after{
+  content:"";position:fixed;inset:0;z-index:77;pointer-events:none;background:#000;
+  animation:blackFlicker .18s steps(1) infinite;
+}
+@keyframes blackFlicker{0%{opacity:0}45%{opacity:0}55%{opacity:.35}70%{opacity:0}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -1342,8 +1372,10 @@ body.glitching #glitchfx{opacity:1;animation:scanMove .09s steps(2) infinite}
   <video playsinline muted preload="auto"></video>
 </div>
 <div id="grain"></div>
+<div id="slices" aria-hidden="true">
+  <i class="slice"></i><i class="slice"></i><i class="slice"></i><i class="slice"></i><i class="slice"></i>
+</div>
 <div id="glitchfx"></div>
-<div id="whiteflash"></div>
 <div id="dark"></div>
 <div id="eyes"><div class="veil"></div></div>
 
@@ -2396,14 +2428,6 @@ body.glitching #glitchfx{opacity:1;animation:scanMove .09s steps(2) infinite}
     function glitch(bubble){
       chat.classList.add('glitching');
       document.body.classList.add('glitching');
-      var wf = document.getElementById('whiteflash');
-      function flash(v, d){
-        wf.style.opacity = v;
-        setTimeout(function(){ wf.style.opacity = '0'; }, d);
-      }
-      flash('0.9', 70);
-      setTimeout(function(){ flash('0.55', 50); }, 260);
-      setTimeout(function(){ flash('1', 90); }, 620);
       setTimeout(function(){
         bubble.textContent = '是';
         bubble.classList.add('swapped');
@@ -2411,7 +2435,7 @@ body.glitching #glitchfx{opacity:1;animation:scanMove .09s steps(2) infinite}
         document.body.classList.remove('glitching');
         answered.will = true;
         thanks();
-      }, 1800);
+      }, 1500);
     }
 
     function thanks(){
