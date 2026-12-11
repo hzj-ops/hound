@@ -821,10 +821,10 @@ body.glitching #glitchfx{opacity:1;animation:scanMove .09s steps(2) infinite}
 body.glitching #main{animation:cpShift .1s steps(2) infinite}
 @keyframes cpShift{
   0%{transform:translate(0,0)}
-  20%{transform:translate(-10px,3px) skewX(1.5deg)}
-  40%{transform:translate(8px,-4px)}
-  60%{transform:translate(-6px,-2px) skewX(-1.2deg)}
-  80%{transform:translate(5px,4px)}
+  20%{transform:translate(-5px,2px) skewX(.8deg)}
+  40%{transform:translate(4px,-2px)}
+  60%{transform:translate(-3px,-1px) skewX(-.6deg)}
+  80%{transform:translate(3px,2px)}
   100%{transform:translate(0,0)}
 }
 #slices{position:fixed;inset:0;z-index:76;pointer-events:none;display:none}
@@ -840,13 +840,13 @@ body.glitching #slices{display:block}
 .slice:nth-child(3){top:47%;height:7%;animation:sliceJump .13s steps(2) infinite reverse}
 .slice:nth-child(4){top:66%;height:18%;animation:sliceJump2 .1s steps(2) infinite reverse}
 .slice:nth-child(5){top:88%;height:8%;animation:sliceJump .12s steps(2) infinite}
-@keyframes sliceJump{0%{transform:translateX(-26px)}50%{transform:translateX(18px)}100%{transform:translateX(-8px)}}
-@keyframes sliceJump2{0%{transform:translateX(20px)}50%{transform:translateX(-24px)}100%{transform:translateX(10px)}}
+@keyframes sliceJump{0%{transform:translateX(-14px)}50%{transform:translateX(10px)}100%{transform:translateX(-4px)}}
+@keyframes sliceJump2{0%{transform:translateX(11px)}50%{transform:translateX(-13px)}100%{transform:translateX(6px)}}
 body.glitching::after{
   content:"";position:fixed;inset:0;z-index:77;pointer-events:none;background:#000;
   animation:blackFlicker .18s steps(1) infinite;
 }
-@keyframes blackFlicker{0%{opacity:0}45%{opacity:0}55%{opacity:.35}70%{opacity:0}100%{opacity:0}}
+@keyframes blackFlicker{0%{opacity:0}45%{opacity:0}55%{opacity:.22}70%{opacity:0}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -2435,7 +2435,7 @@ body.glitching::after{
         document.body.classList.remove('glitching');
         answered.will = true;
         thanks();
-      }, 1500);
+      }, 1000);
     }
 
     function thanks(){
